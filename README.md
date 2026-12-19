@@ -25,6 +25,6 @@ A local object-detection app powered by Ultralytics YOLO. Upload a JPEG, PNG, or
 
 4. Open [http://127.0.0.1:5000](http://127.0.0.1:5000).
 
-On the first detection, Ultralytics downloads its small `yolo11n.pt` model weights. To use a different Ultralytics-compatible model, set `YOLO_MODEL` to its model name or local weights path before starting the app.
+On the first detection, Ultralytics downloads the `yolo11m.pt` model weights. This medium model prioritizes accuracy over speed, so live detections may update more slowly, especially on a CPU-only computer. To use a different Ultralytics-compatible model, set `YOLO_MODEL` to its model name or local weights path before starting the app.
 
 For live detection, allow camera access in your browser when prompted. Camera frames are processed locally by the app; the update rate depends on your computer's inference speed. Uploaded images are limited to 12 MB and 25 megapixels.

@@ -15,7 +15,7 @@ MAX_IMAGE_PIXELS = 25_000_000
 def get_model():
     from ultralytics import YOLO
 
-    return YOLO(os.environ.get("YOLO_MODEL", "yolo11n.pt"))
+    return YOLO(os.environ.get("YOLO_MODEL", "yolo11m.pt"))
 
 
 @app.get("/")

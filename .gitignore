@@ -2,3 +2,4 @@
 __pycache__/
 *.py[cod]
 /yolo11n.pt
+/yolo11m.pt
