@@ -77,6 +77,23 @@ class DetectEndpointTests(unittest.TestCase):
         self.assertEqual(payload["detections"][0]["box"], [1, 2, 6, 7])
         self.assertTrue(payload["annotated_image"].startswith("data:image/jpeg;base64,"))
 
+    def test_live_detection_omits_annotated_image(self):
+        with patch.object(object_lens, "get_model", return_value=FakeModel()):
+            response = self.client.post(
+                "/api/detect",
+                data={
+                    "image": (png_image(), "camera-frame.jpg"),
+                    "confidence": "0.25",
+                    "annotated": "0",
+                },
+                content_type="multipart/form-data",
+            )
+
+        self.assertEqual(response.status_code, 200)
+        payload = response.get_json()
+        self.assertEqual(payload["detections"][0]["label"], "person")
+        self.assertNotIn("annotated_image", payload)
+
     def test_invalid_image_is_rejected(self):
         response = self.client.post(
             "/api/detect",

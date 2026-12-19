@@ -1,6 +1,6 @@
 # Object Lens
 
-A local image object-detection app powered by Ultralytics YOLO. Upload a JPEG, PNG, or WebP image, adjust the confidence threshold, and view or download the annotated result.
+A local object-detection app powered by Ultralytics YOLO. Upload a JPEG, PNG, or WebP image to view and download an annotated result, or enable live detection from your camera.
 
 ## Run locally
 
@@ -27,4 +27,4 @@ A local image object-detection app powered by Ultralytics YOLO. Upload a JPEG, P
 
 On the first detection, Ultralytics downloads its small `yolo11n.pt` model weights. To use a different Ultralytics-compatible model, set `YOLO_MODEL` to its model name or local weights path before starting the app.
 
-Images are processed by the local server and are not uploaded to a third-party service. Uploads are limited to 12 MB and 25 megapixels.
+For live detection, allow camera access in your browser when prompted. Camera frames are processed locally by the app; the update rate depends on your computer's inference speed. Uploaded images are limited to 12 MB and 25 megapixels.

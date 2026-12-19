@@ -57,18 +57,22 @@ def detect():
             }
         )
 
-    # Ultralytics returns plotted images in BGR order.
-    annotated = Image.fromarray(result.plot()[:, :, ::-1])
-    output = io.BytesIO()
-    annotated.save(output, format="JPEG", quality=90)
-    annotated_image = base64.b64encode(output.getvalue()).decode("ascii")
+    response = {
+        "detections": detections,
+        "image_width": image.width,
+        "image_height": image.height,
+    }
 
-    return jsonify(
-        detections=detections,
-        annotated_image=f"data:image/jpeg;base64,{annotated_image}",
-        image_width=image.width,
-        image_height=image.height,
-    )
+    if request.form.get("annotated", "1") != "0":
+        # Ultralytics returns plotted images in BGR order.
+        annotated = Image.fromarray(result.plot()[:, :, ::-1])
+        output = io.BytesIO()
+        annotated.save(output, format="JPEG", quality=90)
+        response["annotated_image"] = (
+            "data:image/jpeg;base64," + base64.b64encode(output.getvalue()).decode("ascii")
+        )
+
+    return jsonify(response)
 
 
 @app.errorhandler(413)

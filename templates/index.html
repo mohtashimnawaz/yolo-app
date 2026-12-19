@@ -24,7 +24,7 @@
       <section class="intro">
         <p class="eyebrow"><span class="eyebrow-line"></span> SEE WHAT'S IN THE FRAME</p>
         <h1>Every object.<br><span>In clear view.</span></h1>
-        <p class="intro-copy">Drop in an image and let YOLO find what's inside. Fast, focused, and right here in your workspace.</p>
+        <p class="intro-copy">Upload a photo or switch on your camera. YOLO finds what's in the frame, right here in your workspace.</p>
       </section>
 
       <section class="workspace" aria-label="Object detection workspace">
@@ -58,6 +58,35 @@
           </button>
         </div>
         <p class="error-message" id="error-message" role="alert" hidden></p>
+
+        <div class="camera-launch">
+          <div>
+            <h3>Or use your camera</h3>
+            <p>Detect objects live as they appear in view.</p>
+          </div>
+          <button class="camera-button" id="camera-toggle" type="button">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h2l1-1.5h5L13.5 5h2A1.5 1.5 0 0 1 17 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10.5" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Start live detection</span>
+          </button>
+        </div>
+
+        <section class="live-camera" id="live-camera" aria-label="Live camera detection" hidden>
+          <div class="live-camera-heading">
+            <span class="live-indicator"><i></i><span id="live-status">CAMERA ON · WAITING FOR DETECTIONS</span></span>
+            <span id="live-count">0 OBJECTS</span>
+          </div>
+          <div class="camera-stage">
+            <video id="camera-video" autoplay playsinline muted></video>
+            <canvas id="camera-overlay" aria-hidden="true"></canvas>
+          </div>
+          <div class="detection-list-wrap">
+            <div class="detection-list-heading">
+              <h3>In this frame</h3>
+              <span id="live-classes">0 CLASSES</span>
+            </div>
+            <ul class="detection-list" id="live-detection-list"></ul>
+          </div>
+        </section>
 
         <section class="results" id="results" aria-live="polite" hidden>
           <div class="results-heading">
